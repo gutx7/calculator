@@ -14,6 +14,10 @@ let result = 0;
 numbers.forEach((numBtn) => {
     numBtn.addEventListener('click', () => {
         if (operator === '' && secondNumber === '') {
+            if (firstNumber === result) {
+                firstNumber = '';
+                result = '';
+            }
             if (firstNumber.length < 7) {
             firstNumber += numBtn.textContent;
             display.textContent = firstNumber;
@@ -48,18 +52,26 @@ equalBtn.addEventListener('click', () => {
         operate(Number(firstNumber) ,Number(secondNumber) ,operator);
         if (result > 9999999) {
             alert("Sorry! Cannot display numbers with more than 7 figures.");
-            clearEverything();
+            secondNumber = '';
+            operator = '';
+            result = 0;
+            firstNumber = '';
             display.textContent = result;
             return;
         }
         display.textContent = result;
-        clearEverything();
+        firstNumber = result;
+        secondNumber = '';
+        operator = '';
     }
 })
 
 // Clear everything when clear is clicked
 clearBtn.addEventListener('click', () => {
-    clearEverything();
+    secondNumber = '';
+    operator = '';
+    result = 0;
+    firstNumber = '';
     display.textContent = 0;
 })
 
@@ -109,11 +121,4 @@ function operate (num1 ,num2 ,operator) {
     } else if(operator === '/') {
         result = divide(num1 ,num2);
     }
-}
-
-function clearEverything () {
-    firstNumber = '';
-    secondNumber = '';
-    operator = '';
-    result = 0;
 }
