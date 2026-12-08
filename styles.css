@@ -73,11 +73,11 @@ button:hover {
 }
 
 #equality-button {
-    background-color: #1684f1;
+    background-color: #0080ff;
 }
 
 #equality-button:hover {
-    background-color: #1779db;
+    background-color: #0070e0;
 }
 
 .functional-buttons {
@@ -85,11 +85,11 @@ button:hover {
 }
 
 .functional-buttons:hover {
-    background-color: rgb(161, 161, 161);
+    background-color: rgb(145, 145, 145);
 }
 
 .number-buttons {
-    background-color:white ;
+    background-color: white;
 }
 
 .number-buttons:hover {
