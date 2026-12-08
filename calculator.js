@@ -30,7 +30,7 @@ numbers.forEach((numBtn) => {
 // Attach eventListeners to each operator button and assign the operator chosen to its variable
 operators.forEach((opr) => {
     opr.addEventListener('click', () => {
-        if (firstNumber != '') {
+        if (firstNumber !== '' && secondNumber === '') {
             if (opr.textContent === '+' || opr.textContent === '-') {
                 operator = opr.textContent;
             } else if (opr.textContent === 'X') {
