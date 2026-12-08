@@ -8,9 +8,9 @@ const operators = document.querySelectorAll('.operators');
 let firstNumber = '';
 let secondNumber = '';
 let operator = '';
-let result;
+let result = 0;
 
-// attach eventListeners to every number button and assign the numbers typed into the required variable
+// Attach eventListeners to every number button and assign the numbers typed into the required variable
 numbers.forEach((numBtn) => {
     numBtn.addEventListener('click', () => {
         if (operator === '' && secondNumber === '') {
@@ -27,7 +27,7 @@ numbers.forEach((numBtn) => {
     })
 })
 
-// attach eventListeners to each operator button and assign the operator chosen to its variable
+// Attach eventListeners to each operator button and assign the operator chosen to its variable
 operators.forEach((opr) => {
     opr.addEventListener('click', () => {
         if (firstNumber != '') {
@@ -40,6 +40,27 @@ operators.forEach((opr) => {
             }
         }
     })
+})
+
+// Operate and display result
+equalBtn.addEventListener('click', () => {
+    if (firstNumber !== '' && secondNumber !== '' && operator !== '') {
+        operate(Number(firstNumber) ,Number(secondNumber) ,operator);
+        if (result > 9999999) {
+            alert("Sorry! Cannot display numbers with more than 7 figures.");
+            firstNumber = '';
+            secondNumber = '';
+            operator = '';
+            result = 0;
+            display.textContent = result;
+            return;
+        }
+        display.textContent = result;
+        firstNumber = '';
+        secondNumber = '';
+        operator = '';
+        result = 0;
+    }
 })
 
 
