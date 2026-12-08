@@ -8,29 +8,36 @@ const operators = document.querySelectorAll('.operators');
 
 let firstNumber = '';
 let secondNumber = '';
-let operator;
+let operator = '';
 let result;
 
 numbers.forEach((numBtn) => {
     numBtn.addEventListener('click', () => {
-        if (firstNumber.length < 7 && secondNumber === '') {
+        if (operator === '' && secondNumber === '') {
+            if (firstNumber.length < 7) {
             firstNumber += numBtn.textContent;
+            display.textContent = firstNumber;
+            }
+        } else if (firstNumber !== '' && operator !=='') {
+            if (secondNumber.length < 7) {
+            secondNumber += numBtn.textContent;
+            display.textContent = secondNumber;
+            }
         }
-        display.textContent = firstNumber;
     })
 })
 
 operators.forEach((opr) => {
-    operators.addEventListener('click', () => {
+    opr.addEventListener('click', () => {
         if (firstNumber != '') {
             if (opr.textContent === '+' || opr.textContent === '-') {
                 operator = opr.textContent;
             } else if (opr.textContent === 'X') {
-                operator = '*';
+                console.log(operator);
             } else if (opr.textContent === '%') {
-                operator = '/';
+                console.log(operator);
             }
-        } 
+        }
     })
 })
 
