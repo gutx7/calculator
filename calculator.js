@@ -1,6 +1,9 @@
-// Add two numbers together and return the sum, toFixed handles floating point imprecision
+// Add two numbers together and return the sum.
 function add (num1 ,num2) {
-    return (num1 + num2).toFixed(1) ;
+    return num1 + num2 ;
 }
 
-console.log(add(1,3))
+// Subtract num2 from num1 and return the result
+function subtract (num1 ,num2) {
+    return num1 - num2 ;
+}
