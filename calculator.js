@@ -1,13 +1,10 @@
 const display = document.querySelector('#result');
 const deleteBtn = document.querySelector('#delete-button');
 const clearBtn = document.querySelector('#clear-button');
-const divideBtn = document.querySelector('divide-button');
-const multiplyBtn = document.querySelector('#multiply-button');
-const subtractBtn = document.querySelector('#subtract-button');
-const addBtn = document.querySelector('#add-button');
 const pointBtn = document.querySelector('#point-button');
 const equalBtn = document.querySelector('#equality-button');
 const numbers = document.querySelectorAll('.number-buttons');
+const operators = document.querySelectorAll('.operators');
 
 let firstNumber = '';
 let secondNumber = '';
@@ -16,10 +13,24 @@ let result;
 
 numbers.forEach((numBtn) => {
     numBtn.addEventListener('click', () => {
-        if (firstNumber.length < 7) {
+        if (firstNumber.length < 7 && secondNumber === '') {
             firstNumber += numBtn.textContent;
         }
         display.textContent = firstNumber;
+    })
+})
+
+operators.forEach((opr) => {
+    operators.addEventListener('click', () => {
+        if (firstNumber != '') {
+            if (opr.textContent === '+' || opr.textContent === '-') {
+                operator = opr.textContent;
+            } else if (opr.textContent === 'X') {
+                operator = '*';
+            } else if (opr.textContent === '%') {
+                operator = '/';
+            }
+        } 
     })
 })
 
