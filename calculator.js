@@ -1,27 +1,22 @@
 const deleteBtn = document.querySelector('#delete-button');
 const clearBtn = document.querySelector('#clear-button');
 const divideBtn = document.querySelector('divide-button');
-const sevenBtn = document.querySelector('#7-button');
-const eightBtn = document.querySelector('#8-button');
-const nineBtn = document.querySelector('#9-button');
 const multiplyBtn = document.querySelector('#multiply-button');
-const fourBtn = document.querySelector('#4-button');
-const fiveBtn = document.querySelector('#5-button');
-const sixBtn = document.querySelector('#6-button');
 const subtractBtn = document.querySelector('#subtract-button');
-const oneBtn = document.querySelector('#1-button');
-const twoBtn = document.querySelector('#2-button');
-const threeBtn = document.querySelector('#3-button');
 const addBtn = document.querySelector('#add-button');
-const zeroBtn = document.querySelector('#0-button');
 const pointBtn = document.querySelector('#point-button');
 const equalBtn = document.querySelector('#equality-button');
+const numbers = document.querySelectorAll('.number-buttons');
 
+console.log()
 
 let firsNumber;
 let secondNumber;
 let operator;
 let result;
+
+
+
 
 // Add two numbers together and return the sum
 function add (num1 ,num2) {
