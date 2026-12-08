@@ -33,3 +33,21 @@ body {
     color: white;
     font-size: 80px;
 }
+
+#buttons-container {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+    flex: 1;
+}
+
+.button-rows {
+    display: flex;
+    flex: 1;
+}
+
+button {
+    flex: 1;
+    margin: 1px;
+}
+
