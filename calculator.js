@@ -50,8 +50,9 @@ operators.forEach((opr) => {
 equalBtn.addEventListener('click', () => {
     if (firstNumber !== '' && secondNumber !== '' && operator !== '') {
         operate(Number(firstNumber) ,Number(secondNumber) ,operator);
-        if (result > 9999999) {
-            alert("Sorry! Cannot display numbers with more than 7 figures.");
+
+        if (result===Infinity || result > 9999999) {
+            alert("Math Error");
             secondNumber = '';
             operator = '';
             result = 0;
@@ -59,6 +60,7 @@ equalBtn.addEventListener('click', () => {
             display.textContent = result;
             return;
         }
+
         display.textContent = result;
         firstNumber = result;
         secondNumber = '';
