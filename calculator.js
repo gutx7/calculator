@@ -63,6 +63,20 @@ clearBtn.addEventListener('click', () => {
     display.textContent = 0;
 })
 
+// Delete last number entered
+deleteBtn.addEventListener('click', () => {
+    if (secondNumber === '' && firstNumber !== '') {
+        let arr = firstNumber.split('');
+        arr.pop();
+        firstNumber = arr.join('');
+        display.textContent = firstNumber;
+    } else if (secondNumber !== '') {
+        let arr = secondNumber.split('');
+        arr.pop();
+        secondNumber = arr.join('');
+        display.textContent = secondNumber;
+    }
+})
 
 // Add two numbers together and return the sum
 function add (num1 ,num2) {
