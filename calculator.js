@@ -1,3 +1,7 @@
+let firsNumber;
+let secondNumber5;
+let operation;
+
 // Add two numbers together and return the sum
 function add (num1 ,num2) {
     return num1 + num2 ;
