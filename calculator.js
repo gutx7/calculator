@@ -1,3 +1,4 @@
+const display = document.querySelector('#result');
 const deleteBtn = document.querySelector('#delete-button');
 const clearBtn = document.querySelector('#clear-button');
 const divideBtn = document.querySelector('divide-button');
@@ -8,14 +9,19 @@ const pointBtn = document.querySelector('#point-button');
 const equalBtn = document.querySelector('#equality-button');
 const numbers = document.querySelectorAll('.number-buttons');
 
-console.log()
-
-let firsNumber;
-let secondNumber;
+let firstNumber = '';
+let secondNumber = '';
 let operator;
 let result;
 
-
+numbers.forEach((numBtn) => {
+    numBtn.addEventListener('click', () => {
+        if (firstNumber.length < 7) {
+            firstNumber += numBtn.textContent;
+        }
+        display.textContent = firstNumber;
+    })
+})
 
 
 // Add two numbers together and return the sum
