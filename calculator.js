@@ -48,19 +48,19 @@ equalBtn.addEventListener('click', () => {
         operate(Number(firstNumber) ,Number(secondNumber) ,operator);
         if (result > 9999999) {
             alert("Sorry! Cannot display numbers with more than 7 figures.");
-            firstNumber = '';
-            secondNumber = '';
-            operator = '';
-            result = 0;
+            clearEverything();
             display.textContent = result;
             return;
         }
         display.textContent = result;
-        firstNumber = '';
-        secondNumber = '';
-        operator = '';
-        result = 0;
+        clearEverything();
     }
+})
+
+// Clear everything when clear is clicked
+clearBtn.addEventListener('click', () => {
+    clearEverything();
+    display.textContent = 0;
 })
 
 
@@ -95,4 +95,11 @@ function operate (num1 ,num2 ,operator) {
     } else if(operator === '/') {
         result = divide(num1 ,num2);
     }
+}
+
+function clearEverything () {
+    firstNumber = '';
+    secondNumber = '';
+    operator = '';
+    result = 0;
 }
