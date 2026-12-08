@@ -1,7 +1,6 @@
 const display = document.querySelector('#result');
 const deleteBtn = document.querySelector('#delete-button');
 const clearBtn = document.querySelector('#clear-button');
-const pointBtn = document.querySelector('#point-button');
 const equalBtn = document.querySelector('#equality-button');
 const numbers = document.querySelectorAll('.number-buttons');
 const operators = document.querySelectorAll('.operators');
@@ -11,6 +10,7 @@ let secondNumber = '';
 let operator = '';
 let result;
 
+// attach eventListeners to every number button and assign the numbers typed into the required variable
 numbers.forEach((numBtn) => {
     numBtn.addEventListener('click', () => {
         if (operator === '' && secondNumber === '') {
@@ -27,15 +27,16 @@ numbers.forEach((numBtn) => {
     })
 })
 
+// attach eventListeners to each operator button and assign the operator chosen to its variable
 operators.forEach((opr) => {
     opr.addEventListener('click', () => {
         if (firstNumber != '') {
             if (opr.textContent === '+' || opr.textContent === '-') {
                 operator = opr.textContent;
             } else if (opr.textContent === 'X') {
-                console.log(operator);
+                operator = '*';
             } else if (opr.textContent === '%') {
-                console.log(operator);
+                operator = '/';
             }
         }
     })
